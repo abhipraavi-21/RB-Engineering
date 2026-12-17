@@ -129,7 +129,10 @@ function RootComponent() {
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
     }), { threshold: 0.12 });
-    const scan = () => document.querySelectorAll<HTMLElement>(".reveal-on-scroll:not(.is-visible)").forEach((item) => observer.observe(item));
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>("section:not(.reveal-on-scroll), .product-card:not(.reveal-on-scroll), .industry-card:not(.reveal-on-scroll), .feature:not(.reveal-on-scroll), .infra-strip img:not(.reveal-on-scroll), form:not(.reveal-on-scroll)").forEach((item) => item.classList.add("reveal-on-scroll"));
+      document.querySelectorAll<HTMLElement>(".reveal-on-scroll:not(.is-visible)").forEach((item) => observer.observe(item));
+    };
     scan();
     const mutations = new MutationObserver(scan);
     mutations.observe(document.body, { childList: true, subtree: true });
@@ -138,8 +141,27 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <MotionCursor />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );
+}
+
+function MotionCursor() {
+  useEffect(() => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const dot = document.createElement("span");
+    const ring = document.createElement("span");
+    dot.className = "cursor-dot"; ring.className = "cursor-ring";
+    document.body.append(dot, ring);
+    let x = -100, y = -100, rx = x, ry = y, frame = 0;
+    const move = (event: MouseEvent) => { x = event.clientX; y = event.clientY; document.body.classList.add("cursor-active"); };
+    const tick = () => { rx += (x - rx) * .16; ry += (y - ry) * .16; dot.style.transform = `translate3d(${x}px,${y}px,0)`; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; frame = requestAnimationFrame(tick); };
+    const over = (event: Event) => { if ((event.target as HTMLElement).closest("a,button,input,select,textarea")) document.body.classList.add("cursor-hover"); };
+    const out = (event: Event) => { if ((event.target as HTMLElement).closest("a,button,input,select,textarea")) document.body.classList.remove("cursor-hover"); };
+    window.addEventListener("mousemove", move); document.addEventListener("mouseover", over); document.addEventListener("mouseout", out); frame = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("mousemove", move); document.removeEventListener("mouseover", over); document.removeEventListener("mouseout", out); dot.remove(); ring.remove(); };
+  }, []);
+  return null;
 }
