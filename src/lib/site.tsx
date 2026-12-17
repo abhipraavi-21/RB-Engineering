@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MoveUpRight } from "lucide-react";
+import { ArrowRight, Menu, MoveUpRight, X } from "lucide-react";
+import { useState } from "react";
 
 export const products = [
   ["Mild Steel", "Reliable general-purpose electrodes for structural and fabrication work.", "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85"],
@@ -19,7 +20,7 @@ export const industries = [
 
 export function Logo() { return <Link to="/" className="logo"><span className="logo-mark">RB</span><span className="logo-type">ENGINEERING<small>WELDING ELECTRODES</small></span></Link>; }
 
-export function SiteHeader() { return <header className="site-header header-solid"><Logo /><nav className="desktop-nav"><Link to="/">Home</Link><Link to="/about">About</Link><Link to="/products">Products</Link><Link to="/industries">Industries</Link><Link to="/quality">Quality</Link><Link to="/infrastructure">Infrastructure</Link><Link to="/gallery">Gallery</Link></nav><Link to="/contact" className="header-cta">Request a quote <MoveUpRight /></Link></header>; }
+export function SiteHeader() { const [open, setOpen] = useState(false); const links = [["Home", "/"], ["About", "/about"], ["Products", "/products"], ["Industries", "/industries"], ["Quality", "/quality"], ["Infrastructure", "/infrastructure"], ["Gallery", "/gallery"]] as const; return <header className="site-header header-solid"><Logo /><nav className="desktop-nav">{links.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</nav><Link to="/contact" className="header-cta">Request a quote <MoveUpRight /></Link><button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>{open && <nav className="mobile-nav">{[...links, ["Contact", "/contact"] as const].map(([label, to]) => <Link key={to} to={to} onClick={() => setOpen(false)}>{label}</Link>)}</nav>}</header>; }
 
 export function SiteFooter() { return <footer><div className="footer-top"><Logo /><p>Reliable welding electrode solutions<br />for the work that matters.</p><div className="footer-nav"><Link to="/products">Products</Link><Link to="/quality">Quality</Link><Link to="/industries">Industries</Link><Link to="/contact">Contact</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RB Engineering. All rights reserved.</span><span>Pune, Maharashtra, India</span><Link to="/">Back to top ↑</Link></div></footer>; }
 
