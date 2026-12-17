@@ -46,6 +46,16 @@
 .infra-gallery img{flex:1 1 0!important;width:0!important;height:360px!important;min-height:360px!important}
 @media(max-width:850px){.infra-gallery{flex-direction:column!important}.infra-gallery img{width:100%!important;height:280px!important;min-height:280px!important}}
 @media(max-width:520px){.infra-gallery img{height:300px!important;min-height:300px!important}}
+
+/* Automatic cinematic hero background cycle */
+.hero-bg{z-index:0;animation:heroBgOne 18s ease-in-out infinite alternate!important;transform:scale(1.04)}
+.hero-bg-alt{z-index:0;background-image:linear-gradient(90deg,#071520ee 0%,#071520a8 52%,#07152048),url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=2000&q=90');opacity:0;animation:heroBgTwo 18s ease-in-out infinite alternate!important}
+.hero-sparks{position:absolute;inset:-10%;z-index:1;pointer-events:none;opacity:.24;background-image:radial-gradient(circle at 72% 30%,#f47721 0 1px,transparent 2px),radial-gradient(circle at 82% 58%,#ffb36f 0 1px,transparent 2px),radial-gradient(circle at 62% 72%,#f47721 0 1px,transparent 2px);background-size:170px 190px,230px 260px,310px 280px;mix-blend-mode:screen;animation:sparkDrift 10s linear infinite}
+.hero-grid,.hero-content,.hero-bottom{z-index:2}
+@keyframes heroBgOne{0%,44%{opacity:1;transform:scale(1.04);background-position:50% 50%}50%,100%{opacity:0;transform:scale(1.1);background-position:54% 47%}}
+@keyframes heroBgTwo{0%,44%{opacity:0;transform:scale(1.1);background-position:47% 52%}50%,100%{opacity:1;transform:scale(1.04);background-position:50% 50%}}
+@keyframes sparkDrift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,-3%,0)}}
+@media(prefers-reduced-motion:reduce){.hero-bg,.hero-bg-alt,.hero-sparks{animation:none!important}.hero-bg-alt{display:none}}
 .equal-infra-gallery{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;padding:100px 8vw;background:#fff;grid-auto-rows:360px!important;align-items:stretch!important}.equal-infra-gallery img{display:block!important;width:100%!important;height:360px!important;min-height:360px!important;max-height:360px!important;object-fit:cover!important}
 @media(max-width:850px){.equal-infra-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:75px 6vw;grid-auto-rows:280px!important}.equal-infra-gallery img{height:280px!important;min-height:280px!important;max-height:280px!important}}
 @media(max-width:520px){.equal-infra-gallery{grid-template-columns:1fr!important}.equal-infra-gallery img{height:300px!important;min-height:300px!important;max-height:300px!important}}
